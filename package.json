@@ -1,4 +1,35 @@
 {
-  "name": "mcp",
-  "packageManager": "yarn@4.6.0"
+  "name": "nestjs-repl-mcp",
+  "version": "1.0.0",
+  "main": "build/client.js",
+  "type": "module",
+  "bin": {
+    "nestjs-repl-mcp": "build/client.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/client.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "MCP server for NestJS REPL interaction",
+  "keywords": ["mcp", "nestjs", "repl", "model-context-protocol"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kostnerek/nestjs-repl-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.2",
+    "typescript": "^5.9.3"
+  },
+  "files": [
+    "build",
+    "src"
+  ]
 }
