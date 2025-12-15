@@ -2,8 +2,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import * as fs from 'fs';
-import * as path from 'path';
 import * as pty from 'node-pty';
 
 const mcpServer = new McpServer({
@@ -12,40 +10,6 @@ const mcpServer = new McpServer({
 });
 
 const replProcesses: Map<string, pty.IPty> = new Map();
-
-mcpServer.registerTool(
-    'list_projects',
-    {
-        description: 'List all NestJS projects in the workspace',
-        inputSchema: {
-            rootPath: z.string().optional().describe('Root path to search for projects (optional, defaults to parent of current working directory)')
-        }
-    },
-    async ({ rootPath }) => {
-        const searchPath = rootPath || path.resolve(process.cwd(), '..');
-        const projects = [];
-        try {
-             const entries = fs.readdirSync(searchPath, { withFileTypes: true });
-             for (const entry of entries) {
-                 if (entry.isDirectory()) {
-                     const fullPath = path.join(searchPath, entry.name);
-                     if (fs.existsSync(path.join(fullPath, 'nest-cli.json'))) {
-                         projects.push({
-                             name: entry.name,
-                             path: fullPath
-                         });
-                     }
-                 }
-             }
-        } catch (e) {
-            return { content: [{ type: 'text', text: `Error scanning directory: ${e}` }] };
-        }
-        
-        return {
-            content: [{ type: 'text', text: JSON.stringify(projects, null, 2) }]
-        };
-    }
-);
 
 mcpServer.registerTool(
     'repl_command',

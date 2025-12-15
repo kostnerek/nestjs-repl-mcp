@@ -4,10 +4,38 @@ A Model Context Protocol (MCP) server that enables interaction with NestJS REPL 
 
 ## Features
 
-- List all NestJS projects in a workspace
 - Run commands in NestJS REPL interactively
 - Persistent REPL sessions per project
 - Clean output formatting
+
+## Requirements
+
+- Node.js 16+
+- NestJS project with REPL configured
+
+## Setup Your NestJS Project
+
+### 1. Create `repl.ts` file in your project root
+
+```typescript
+import { repl } from '@nestjs/core';
+import { AppModule } from './src/app.module';
+
+async function bootstrap() {
+  await repl(AppModule);
+}
+bootstrap();
+```
+
+### 2. Add `start:repl` script to your `package.json`
+
+```json
+{
+  "scripts": {
+    "start:repl": "nest start --entryFile repl"
+  }
+}
+```
 
 ## Installation
 
@@ -27,7 +55,7 @@ npm start
 
 ## Usage with VS Code
 
-Add to your `.vscode/mcp.json`:
+Add to your mcp config file
 
 ```json
 {
@@ -59,12 +87,6 @@ Or for local development:
 ```
 
 ## Available Tools
-
-### `list_projects`
-Lists all NestJS projects in a directory.
-
-**Parameters:**
-- `rootPath` (optional): Directory to search for NestJS projects
 
 ### `repl_command`
 Execute a command in a NestJS REPL.
